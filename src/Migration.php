@@ -31,15 +31,15 @@ class Migration extends AbstractMigration {
                     "orders.billing_address.recipient,orders.shipping_address.recipient"
       ],
       ["subtotal", "type" => "string", "length" => "32", "default" => ""],
-      ["total", "type" => "string", "length" => "32"],
+      ["total", "type" => "string", "length" => "32", "null" => true, "default" => "NULL"],
       ["order_status", "type" => "string", "length" => "128", "default" => "cart"],
       ["lines", "type" => "lines", "table" => "lines", "optional" => ""],
       ["token", "type" => "string", "length" => "128", "default" => ""],
       ["billing_address", "type" => "int", "references" => "address id", "null" => "", "operation" => "create"],
       ["shipping_address", "type" => "int", "references" => "address id", "null" => "", "operation" => "create"],
       ["billing_same", "type" => "bool", "default" => "0"],
-      ["email", "type" => "string", "length" => "128"],
-      ["phone", "type" => "string"],
+      ["email", "type" => "string", "length" => "128", "null" => true, "default" => "NULL"],
+      ["phone", "type" => "string", "null" => true, "default" => "NULL"],
       ["payments", "type" => "payments", "table" => "payments"]
     );
 
