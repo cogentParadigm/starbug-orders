@@ -10,7 +10,8 @@ class Migration extends AbstractMigration {
       ["description", "type" => "string", "length" => "255"],
       ["price", "type" => "int", "null" => true, "default" => "0"],
       ["total", "type" => "int", "null" => true, "default" => "NULL"],
-      ["qty", "type" => "int", "default" => "1"]
+      ["qty", "type" => "int", "default" => "1"],
+      ["taxable", "type" => "int", "default" => "1"]
     );
     $this->schema->addTable(["product_lines", "base" => "lines", "groups" => false],
       ["product", "type" => "int", "references" => "products id"],
